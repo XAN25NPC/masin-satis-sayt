@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS turbo_az_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE turbo_az_db;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    phone VARCHAR(50) NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS cars (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    brand VARCHAR(100) NOT NULL,
+    model VARCHAR(100) NOT NULL,
+    year INT NOT NULL,
+    price DECIMAL(10, 2) NOT NULL,
+    description TEXT,
+    image VARCHAR(255) DEFAULT 'default.png',
+    engine VARCHAR(50) DEFAULT '',
+    fuel_type VARCHAR(50) DEFAULT '',
+    gearbox VARCHAR(50) DEFAULT '',
+    mileage INT DEFAULT 0,
+    seller_phone VARCHAR(50) DEFAULT '',
+    user_id INT DEFAULT NULL,
+    status VARCHAR(20) DEFAULT 'pending',
+    views INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS car_images (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    car_id INT NOT NULL,
+    image_path VARCHAR(255) NOT NULL,
+    FOREIGN KEY (car_id) REFERENCES cars(id) ON DELETE CASCADE
+);
